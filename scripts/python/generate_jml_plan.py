@@ -196,6 +196,8 @@ def generate_plan(
             if existing_user is None or existing_user["username"] != username:
                 issues.append("Mover identity does not exist or does not match.")
             else:
+                if existing_user["status"] != "Active":
+                    issues.append("Mover identity must be Active.")
                 if (
                     existing_user["department"] != event["current_department"]
                     or existing_user["job_title"] != event["current_job_title"]
@@ -240,6 +242,12 @@ def generate_plan(
         if issues:
             invalid_events += 1
             notes.extend(issues)
+            if event_type == "Mover":
+                account_action = ""
+                ou_action = ""
+                groups_to_add = set()
+                groups_to_remove = set()
+                notes.append("No actions planned: mover event is invalid.")
 
         report_rows.append(
             {
