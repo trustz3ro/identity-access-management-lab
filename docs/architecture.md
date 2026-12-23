@@ -1,5 +1,7 @@
 # IAM Lab Architecture
 
+> Original conceptual design. See the [implemented AD architecture](../architecture/enterprise-iam.md) and [deployment notes](ad-lab/README.md) for the December 2026 environment. Python validation and planning are implemented; live automated provisioning is not.
+
 ## Overview
 
 This lab models a small enterprise Identity and Access Management environment for **TrustZero Solutions**.

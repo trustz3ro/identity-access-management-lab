@@ -1,5 +1,7 @@
 # IAM Lab Roadmap
 
+**December 2026 update:** the AD foundation, sample user provisioning, departmental RBAC and one standard user's authorization/revocation tests are complete. Track evidence and remaining milestones in the [enterprise AD roadmap](ad-lab/roadmap.md). Broader role validation, live JML automation and cloud extension remain planned.
+
 This roadmap breaks the project into practical phases so the repository develops like a real identity and access management implementation rather than a one-time lab.
 
 ## Phase 1 — Active Directory Foundation

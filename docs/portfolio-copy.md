@@ -1,21 +1,18 @@
-# Portfolio Copy
+# Portfolio copy
 
-## Resume project entry
+## Resume project
 
-**Identity & Access Management Lab** | Python, RBAC, GitHub Actions, CSV | [GitHub](https://github.com/trustz3ro/identity-access-management-lab)
+**Trustz3ro Enterprise IAM Lab** | Active Directory, Hyper-V, PowerShell, Python, RBAC | [GitHub](https://github.com/trustz3ro/identity-access-management-lab)
 
-- Built a Python RBAC access review that compares simulated group memberships with approved job roles and flags direct assignments, retained access for departing users, and other access exceptions.
-- Developed a non-destructive joiner, mover, and leaver planner that validates lifecycle requests and generates proposed account, OU, and group actions for three sample events.
-- Integrated identity validation, access review, and lifecycle planning into GitHub Actions, publishing repeatable CSV reports as workflow artifacts.
+- Built an isolated two-VM Windows Server 2025 and Windows 11 IAM environment; configured AD DS, DNS and domain integration, validating domain discovery and secure channel.
+- Implemented a 15-OU directory hierarchy, 10 nested AGDLP security groups and five departmental SMB/NTFS protected shares; tested positive and negative access using a standard domain identity.
+- Investigated entitlement revocation through directory membership, Kerberos tickets, access tokens and SMB sessions; verified fresh resource access denial after role removal.
+- Developed Python-based access review, JML planning and access-request evaluation using fictional CSV data; published repeatable CI reports through GitHub Actions.
 
 ## LinkedIn project description
 
-Built an IAM governance lab with Python, a role-based access model, fictional identity data, and GitHub Actions. The lab generates access-review decisions and validated joiner, mover, and leaver plans, with CSV reports documenting the findings. The automation currently plans and reviews changes; execution in Active Directory is a future phase.
+Built an enterprise-style IAM home lab combining Active Directory and Python identity governance. Configured role-based access using AGDLP, protected file resources, and demonstrated standard-user authorization and access revocation with documented evidence. Python scripts generate governance decisions and action plans rather than execute live directory changes.
 
-## GitHub repository description
+## Featured project
 
-Python IAM lab for RBAC access reviews and joiner/mover/leaver planning, with GitHub Actions and CSV evidence.
-
-## Featured project note
-
-Start with the [evidence walkthrough](../evidence/README.md) to see the sample findings, planned actions, and successful CI run. All identities and access records are fictional; no live directory changes occur.
+Start with the [enterprise architecture](../architecture/enterprise-iam.md), [access revocation case study](ad-lab/revocation-case-study.md), and [sanitized test evidence](../evidence/ad-lab/README.md). The existing [Python governance evidence](../evidence/README.md) covers access requests, reviews and planning. All identities and business data are fictional. This is a home lab, not production employment experience.

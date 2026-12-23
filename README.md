@@ -1,6 +1,30 @@
-# Identity & Access Management Lab
+# Trustz3ro Enterprise IAM Lab
 
-Hands-on Identity and Access Management (IAM) portfolio project focused on identity lifecycle management, role-based access control (RBAC), least privilege, access reviews, and practical automation.
+Hands-on enterprise-style identity and access management (IAM) portfolio combining a Windows Active Directory test environment with a Python governance simulation. The project demonstrates identity lifecycle planning, role-based access control, access reviews, least privilege, and evidence-driven access testing.
+
+## Enterprise AD milestone — December 21–23, 2026
+
+| Implemented and verified manually | Result |
+|---|---|
+| Hyper-V private network | Two Windows guests, DC01 and CLIENT01 |
+| AD DS, DNS, domain join | Windows Server 2025 forest/domain; Windows 11 client secure channel verified |
+| Identity structure | 15 custom OUs, one fictional standard employee, 10 nested security groups |
+| Departmental resources | Five encrypted-policy SMB shares with matching NTFS permissions |
+| Standard-user authorization | Four allowed file actions and four unrelated share listings denied |
+| Entitlement revocation | Directory role removed; existing access persisted; fresh access denied after ticket refresh and later restart |
+
+### Explore the enterprise lab
+
+- [Architecture and authentication diagrams](architecture/enterprise-iam.md)
+- [Deployment, domain setup and validation](docs/ad-lab/README.md)
+- [AGDLP, SMB/NTFS permissions and access tests](docs/ad-lab/rbac-and-permissions.md)
+- [Kerberos and access revocation case study](docs/ad-lab/revocation-case-study.md)
+- [Troubleshooting and security findings](docs/ad-lab/troubleshooting-and-findings.md)
+- [PowerShell inspection scripts](scripts/powershell/README.md)
+- [Sanitized evidence register and test results](evidence/ad-lab/README.md)
+- [Enterprise roadmap](docs/ad-lab/roadmap.md)
+
+The Active Directory work is separate from the existing Python governance simulation below. Packaged PowerShell inspection scripts are reconstructed from manual commands and have not been executed against the live lab. No raw event logs, private study guide, credentials, or personal device identifiers are included in this update.
 
 ## Project Objective
 
@@ -39,14 +63,15 @@ The IAM process must ensure that:
 | Python 3 | Identity validation, RBAC review, JML planning, and access request evaluation (implemented) |
 | CSV data | Fictional identity, role, membership, lifecycle, and request inputs (implemented) |
 | GitHub Actions | Runs validation and publishes report artifacts (implemented) |
-| Windows Server / Active Directory | Directory and group management (planned) |
-| PowerShell | Execution of approved lifecycle actions (planned) |
+| Windows Server / Active Directory | Directory and group management (manual lab implemented) |
+| PowerShell | Manual lab administration and read-only inspection examples; automated lifecycle execution planned |
 
 ## Repository Structure
 
 ```text
 identity-access-management-lab/
 ├── README.md
+├── architecture/ (enterprise lab diagrams)
 ├── .github/workflows/validate-identities.yml
 ├── data/ (identities, roles, memberships, JML events, access requests)
 ├── docs/
@@ -54,11 +79,14 @@ identity-access-management-lab/
 │   ├── rbac-matrix.md
 │   ├── joiner-mover-leaver.md
 │   ├── access-review.md
-│   └── access-requests.md
-├── scripts/python/ (four validators and planners)
+│   ├── access-requests.md
+│   └── ad-lab/ (enterprise deployment, authorization, findings)
+├── scripts/
+│   ├── python/ (four validators and planners)
+│   └── powershell/ (read-only inspection examples)
 ├── tests/ (request policy checks)
 ├── reports/ (generated CSV evidence)
-└── evidence/ (run screenshot and walkthrough)
+└── evidence/ (original Python workflow evidence; ad-lab sanitized evidence)
 ```
 
 ## Run the implemented lab
@@ -77,7 +105,7 @@ The [RBAC access review](reports/access-review.csv) compares current simulated m
 
 For a concise project summary and resume wording, see [portfolio copy](docs/portfolio-copy.md).
 
-**Scope:** This is a fictional, CSV-backed governance simulation. `Ready` and `Approve` are planning decisions; neither means an account or group changed. The scripts do not connect to Active Directory or execute provisioning, session revocation, or remediation. GitHub Actions runs the checks on pushes and pull requests and uploads the reports for 30 days.
+**Scope of Python automation:** This is a fictional, CSV-backed governance simulation. `Ready` and `Approve` are planning decisions; neither means an account or group changed. The scripts do not connect to Active Directory or execute provisioning, session revocation, or remediation. GitHub Actions runs the checks on pushes and pull requests and uploads the reports for 30 days.
 
 ## Roles Used in the Lab
 
@@ -122,22 +150,22 @@ Managers and system owners periodically review user access and confirm that perm
 - [x] Define IAM business scenario
 - [x] Create initial RBAC model
 - [x] Document Joiner/Mover/Leaver workflow
-- [ ] Build Active Directory lab environment
-- [ ] Create organizational units and security groups
-- [ ] Provision sample users
-- [ ] Test role-based permissions
+- [x] Build Active Directory lab environment
+- [x] Create organizational units and security groups
+- [x] Provision a standard sample user manually
+- [x] Test role-based permissions and entitlement revocation with one standard user
 - [ ] Automate user provisioning with PowerShell
 - [x] Build Python identity validation, access-review report, and JML action planner
 - [x] Model access request decisions and approval checks in Python
 - [x] Capture workflow run screenshot and explain generated evidence
 - [ ] Capture Active Directory and provisioning screenshots after implementation
-- [ ] Document findings and lessons learned
+- [x] Document initial AD findings and lessons learned
 
 ## Skills Demonstrated
 
 `Identity and Access Management` · `RBAC` · `Python` · `GitHub Actions` · `Least Privilege` · `Access Reviews` · `Identity Lifecycle Planning` · `CSV Reporting`
 
-Active Directory and PowerShell execution are planned extensions.
+Additional demonstrated skills: `Active Directory` · `DNS` · `Hyper-V` · `AGDLP` · `SMB/NTFS` · `Kerberos` · `PowerShell administration`. Automated privileged lifecycle changes and broader role testing remain planned.
 
 ## Author
 

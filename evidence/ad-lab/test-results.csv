@@ -1,0 +1,18 @@
+id,phase,test,expected,observed,status,evidence_kind,limitation
+AD-01,infrastructure,Private switch membership,Both VMs on private switch,Both attached,pass,transcribed observation,No packet capture
+AD-02,domain,DC advertising and locator checks,Pass,Pass,pass,transcribed observation,Selected tests only
+AD-03,domain,CLIENT01 secure channel,True,True,pass,transcribed observation,Single DC
+AD-04,rbac,Five group nestings,Match,Match,pass,transcribed observation,Only one standard user tested
+AD-05,rbac,Cybersecurity file read,Allow,Allow,pass,transcribed observation,Before removal
+AD-06,rbac,Cybersecurity disposable file create,Allow,Allow,pass,transcribed observation,Before removal
+AD-07,rbac,Cybersecurity disposable file modify,Allow,Allow,pass,transcribed observation,Before removal
+AD-08,rbac,Cybersecurity disposable file delete,Allow,Allow,pass,transcribed observation,Before removal
+AD-09,rbac,IT share listing,Deny,Deny,pass,transcribed observation,Listing only
+AD-10,rbac,HR share listing,Deny,Deny,pass,transcribed observation,Listing only
+AD-11,rbac,Finance share listing,Deny,Deny,pass,transcribed observation,Listing only
+AD-12,rbac,Operations share listing,Deny,Deny,pass,transcribed observation,Listing only
+AD-13,revocation,Recursive Cybersecurity members after removal,No test analyst,No test analyst,pass,transcribed observation,Directory state only
+AD-14,revocation,Existing access immediately after removal,Investigate,Still readable,observed,transcribed observation,Not an immediate revocation guarantee
+AD-15,revocation,New access after ticket refresh,Deny,Deny,pass,transcribed observation,No PAC inspected
+AD-16,revocation,Access after client restart,Deny,Deny,pass,transcribed observation,Not a universal restart requirement
+AD-17,revocation,Ordinary SYSVOL and NETLOGON access,Allow,Allow,pass,transcribed observation,After restart
